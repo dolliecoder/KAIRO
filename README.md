@@ -192,3 +192,7 @@ assets/         icon, pre-generated voice phrases, demo PDF
 Speech recognition and speech by [Gnani AI](https://gnani.ai) (Prisma, Timbre). Built for the Great Indian AI Internship Challenge 2026.
 
 Licensed under the [MIT License](LICENSE).
+
+## Study mode
+
+KAIRO can turn your notes into flashcards and ask for them again on a spaced-repetition schedule (SM-2). It runs from the command line for now: `python -m echo.study.cli add "front" "back"`, then `due`, `review`, `stats` and `report`. See [docs/study.md](docs/study.md) for how it works and what each part does.

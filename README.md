@@ -1,11 +1,11 @@
-# KAIRO
+# KAIRO (updated)
 
 **Listens. Speaks. Remembers.**
 *Speak once. Remember forever. Get things done.*
 
 KAIRO is a Hinglish voice memory for Indian students, built on Gnani AI's **Prisma** (speech recognition) and **Timbre**
 (speech). Hold a key and talk the way you normally talk, in Hindi, English or a mix of both. KAIRO remembers what you
-approve, answers questions about it out loud, quizzes you on your own notes, and rings spoken reminders.
+approve, answers questions about it out loud, quizzes you on your own notes, and rings spoken reminders!!!
 
 **[Landing page](https://dolliecoder.github.io/KAIRO/)** | **[Demo video](https://drive.google.com/file/d/1e_5di5DGtqkKjhDyPoAVmRMO_UaDCefU/view)** | **[Download for Windows](https://github.com/dolliecoder/KAIRO/releases/latest)**
 

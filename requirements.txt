@@ -11,3 +11,7 @@ tzdata
 sqlite-vec
 pystray
 pillow
+pandas
+matplotlib
+scikit-learn
+tensorflow

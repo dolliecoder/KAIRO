@@ -6,11 +6,11 @@ Prisma hears the answers, Timbre speaks the questions and the feedback, Gemini w
 import random
 from typing import Callable
 
-from . import llm, memory
+from . import config, llm, memory
 from .log import log
 from .reminders import HI_NUM
 
-MAX_QUESTIONS = 3
+MAX_QUESTIONS = config.QUIZ_QUESTIONS  # QUIZ_QUESTIONS in .env, 1 to 10, default 3
 NEWEST_POOL = 10  # questions come from your most recent notes unless you name a topic
 
 NO_NOTES = "अभी मेरे पास कोई नोट्स नहीं हैं, पहले कुछ याद रखवाओ।"

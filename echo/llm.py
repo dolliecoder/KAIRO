@@ -263,8 +263,16 @@ def make_quiz(notes: list[str]) -> list[dict]:
     """One question + expected answer per note (Devanagari)."""
     listing = "\n".join(f"{i + 1}. {n}" for i, n in enumerate(notes))
     items = generate(f"Notes:\n{listing}", QUIZ_SYSTEM).get("items", [])
-    return [{"question": i["question"].strip(), "answer": i["answer"].strip()}
-            for i in items if isinstance(i, dict) and i.get("question") and i.get("answer")]
+    quiz = []
+    for i in items:
+        if not isinstance(i, dict):
+            continue
+        # Gemini can return a number, a list or blank text in place of a string. Keep only real text, so one bad item is
+        # dropped instead of crashing the whole quiz on .strip(), or being spoken as an empty question.
+        question, answer = i.get("question"), i.get("answer")
+        if isinstance(question, str) and isinstance(answer, str) and question.strip() and answer.strip():
+            quiz.append({"question": question.strip(), "answer": answer.strip()})
+    return quiz
 
 
 JUDGE_SYSTEM = """You are KAIRO (written कैरो in Devanagari), a warm assistant with a FEMALE voice, quizzing a student.

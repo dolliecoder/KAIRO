@@ -3,6 +3,7 @@ Prisma hears the answers, Timbre speaks the questions and the feedback, Gemini w
 
 `ask(prompt) -> str` speaks a prompt and returns what the user said ("" if nothing was heard).
 `say(text)` speaks a line without waiting for an answer."""
+import os
 import random
 from typing import Callable
 
@@ -10,7 +11,8 @@ from . import llm, memory
 from .log import log
 from .reminders import HI_NUM
 
-MAX_QUESTIONS = 3
+# KAIRO_QUIZ_COUNT in .env chooses how many questions a quiz asks (1 to 10)
+MAX_QUESTIONS = max(1, min(int(os.environ.get("KAIRO_QUIZ_COUNT", "3")), 10))
 NEWEST_POOL = 10  # questions come from your most recent notes unless you name a topic
 
 NO_NOTES = "अभी मेरे पास कोई नोट्स नहीं हैं, पहले कुछ याद रखवाओ।"

@@ -6,7 +6,7 @@ Prisma hears the answers, Timbre speaks the questions and the feedback, Gemini w
 import random
 from typing import Callable
 
-from . import llm, memory
+from . import helpers, llm, memory
 from .log import log
 from .reminders import HI_NUM
 

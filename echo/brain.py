@@ -3,7 +3,7 @@
 (used by the quiz). Both are voice in the real app and keyboard or scripted in tests."""
 from typing import Callable
 
-from . import boost, briefing, llm, memory, quiz, recall, reminders
+from . import automation, boost, briefing, llm, memory, quiz, recall, reminders
 from .log import log
 
 NOT_A_QUESTION = ("याद रख", "yaad rakh", "भूल जा", "bhool jao", "याद दिला", "yaad dila", "remind")
@@ -11,6 +11,11 @@ NOT_A_QUESTION = ("याद रख", "yaad rakh", "भूल जा", "bhool ja
 
 def handle(transcript: str, confirm: Callable[[str], bool], notify: Callable[[str], None] | None = None,
            ask: Callable[[str], str] | None = None) -> str:
+    # Automation commands are answered straight away: no yes/no question, so it feels instant
+    automated = automation.handle(transcript)
+    if automated is not None:
+        return automated
+
     # Embed the question while Gemini works out the intent, but not for saves / deletes / reminders (wasted call)
     early = None if any(t in transcript.lower() for t in NOT_A_QUESTION) else memory.embed_async(transcript)
     intent = llm.parse_intent(transcript)

@@ -55,7 +55,7 @@ Built solo for the Great Indian AI Internship Challenge 2026 by Gnani AI.
 | **Push-to-talk** | Global hotkey (Right Ctrl), live streaming recognition, spoken replies, a tray icon showing what KAIRO is doing |
 | **Approval-based memory** | Nothing is saved or deleted until you say "haan". An unclear answer is asked again, never guessed as "no" |
 | **Reminders** | Natural Hinglish times ("1:10", "saade nau", "5 minute baad", "friday 4 pm"), time read back for confirmation, chime plus spoken alarm, survives restarts |
-| **Voice quiz** | Up to three questions written from your notes, spoken answers judged by meaning (different words are fine), "bas" to stop |
+| **Voice quiz** | Up to three questions (set `QUIZ_QUESTIONS`, 1 to 10) written from your notes, spoken answers judged by meaning (different words are fine), "bas" to stop |
 | **Day's plan** | On demand, or every day at a time you choose; falls back to a plain version if Gemini is down |
 | **Notes from a PDF** | Tray menu, then **Add notes from a PDF...**. Typed or scanned, Hindi or English, up to 15 MB. You tick the notes to keep. A sample PDF is in `assets/demo/` |
 | **What KAIRO learned** | Tray menu window listing the word hints and learned corrections, with a button to remove a wrong one |
@@ -111,7 +111,7 @@ The demo uses made-up data only.
   minute per model, so very heavy use can slow down.
 - **Recognition is not perfect.** Prisma sometimes mishears a word or returns nothing; KAIRO retries, asks again on unclear
   yes/no answers, and learns fixes, but it cannot remove every miss.
-- **The quiz asks at most three questions** at a time, and a PDF becomes at most 12 notes. Formulas are described in words, not symbols.
+- **The quiz asks at most three questions** at a time unless you set `QUIZ_QUESTIONS` (1 to 10), and a PDF becomes at most 12 notes. Formulas are described in words, not symbols.
 - **Not tested on other machines yet,** and it is not designed for noisy rooms.
 
 ---
